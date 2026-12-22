@@ -3,7 +3,6 @@ package com.github.fbascheper.dj.console.domain.library;
 import com.github.fbascheper.dj.console.domain.util.ValidatingBuilder;
 import com.github.fbascheper.dj.console.domain.session.EnergyLevel;
 import jakarta.validation.constraints.NotNull;
-import lombok.Builder;
 
 import java.time.Duration;
 import java.util.List;
@@ -13,7 +12,7 @@ import java.util.UUID;
  * A track is a playable version of a {@link Song}, including length, energy level,
  * and DJ‑relevant cue points used when preparing or mixing {@link com.github.fbascheper.dj.console.domain.session.MixSession}.
  */
-@Builder(
+@lombok.Builder(
         toBuilder = true,
         buildMethodName = "internalBuild",
         builderClassName = "Builder"

@@ -3,7 +3,6 @@ package com.github.fbascheper.dj.console.domain.library;
 import com.github.fbascheper.dj.console.domain.util.ValidatingBuilder;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import lombok.Builder;
 
 import java.time.Duration;
 
@@ -11,7 +10,7 @@ import java.time.Duration;
  * Represents a cue point in a track.
  * A cue point is a specific moment in the track that can be labeled for quick reference.
  */
-@Builder(toBuilder = true, buildMethodName = "internalBuild", builderClassName = "Builder")
+@lombok.Builder(toBuilder = true, buildMethodName = "internalBuild", builderClassName = "Builder")
 public record CuePoint(
         @NotBlank
         String label,

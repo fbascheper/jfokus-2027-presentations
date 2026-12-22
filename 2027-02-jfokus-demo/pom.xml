@@ -19,23 +19,23 @@
         <maven.compiler.target>${java.version}</maven.compiler.target>
         <maven.compiler.parameters>true</maven.compiler.parameters>
 
-        <spring-boot.version>4.0.5</spring-boot.version>
-        <spring-graphql.version>2.0.2</spring-graphql.version>
+        <spring-boot.version>4.2.1</spring-boot.version>
+        <spring-graphql.version>2.1.1</spring-graphql.version>
 
         <javamoney-moneta.version>1.4.5</javamoney-moneta.version>
-        <junit-jupiter.version>6.0.3</junit-jupiter.version>
+        <junit-jupiter.version>6.1.3</junit-jupiter.version>
         <assertj.version>3.27.7</assertj.version>
         <mapstruct.version>1.6.3</mapstruct.version>
-        <org.eclipse.yasson.version>3.0.4</org.eclipse.yasson.version>
-        <pitest-maven.version>1.23.0</pitest-maven.version>
+        <org.eclipse.yasson.version>3.0.5</org.eclipse.yasson.version>
+        <pitest-maven.version>1.31.1</pitest-maven.version>
         <pitest-junit5-plugin.version>1.2.3</pitest-junit5-plugin.version>
-        <projectlombok.version>1.18.44</projectlombok.version>
-        <slf4j.version>2.0.17</slf4j.version>
-        <logback.version>1.5.32</logback.version>
-        <postgresql.version>42.7.10</postgresql.version>
-        <equalsverifier.version>4.4.2</equalsverifier.version>
+        <projectlombok.version>1.18.48</projectlombok.version>
+        <slf4j.version>2.0.20</slf4j.version>
+        <logback.version>1.6.10</logback.version>
+        <postgresql.version>42.7.15</postgresql.version>
+        <equalsverifier.version>4.5.2</equalsverifier.version>
         <jakarta-el.version>4.0.2</jakarta-el.version>
-        <archunit.version>1.4.1</archunit.version>
+        <archunit.version>1.5.1</archunit.version>
     </properties>
 
     <dependencyManagement>
@@ -135,7 +135,7 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-surefire-plugin</artifactId>
-                    <version>3.5.5</version>
+                    <version>3.7.0</version>
                 </plugin>
 
                 <plugin>
@@ -163,7 +163,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.15.0</version>
+                <version>3.16.0</version>
                 <configuration>
                     <parameters>${maven.compiler.parameters}</parameters>
                     <compilerArgs>

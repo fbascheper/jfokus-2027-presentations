@@ -1,7 +1,6 @@
 package com.github.fbascheper.dj.console.domain.session;
 
 import com.github.fbascheper.dj.console.domain.util.ValidatingBuilder;
-import lombok.Builder;
 import lombok.Singular;
 
 import java.time.LocalDateTime;
@@ -10,7 +9,7 @@ import java.util.List;
 /**
  * A record of a dance event, where the DJ will perform one or more @{link MixSession}-instances.
  */
-@Builder(toBuilder = true, buildMethodName = "internalBuild", builderClassName = "Builder")
+@lombok.Builder(toBuilder = true, buildMethodName = "internalBuild", builderClassName = "Builder")
 public record DanceEvent(
 
         String name,

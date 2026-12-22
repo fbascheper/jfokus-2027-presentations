@@ -8,7 +8,6 @@ import com.github.fbascheper.dj.console.domain.event.DancefloorEmptied;
 import com.github.fbascheper.dj.console.domain.event.DancefloorFilledUp;
 import com.github.fbascheper.dj.console.domain.event.RequestFromAudienceReceived;
 import jakarta.validation.constraints.NotNull;
-import lombok.Builder;
 import lombok.Singular;
 
 import java.util.ArrayList;
@@ -21,7 +20,7 @@ import java.util.UUID;
  * <p>
  * This acts as the aggregate root for the domain model.
  */
-@Builder(toBuilder = true, buildMethodName = "internalBuild", builderClassName = "Builder")
+@lombok.Builder(toBuilder = true, buildMethodName = "internalBuild", builderClassName = "Builder")
 public record MixSession(
 
         @NotNull

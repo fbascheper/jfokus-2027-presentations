@@ -3,13 +3,12 @@ package com.github.fbascheper.dj.console.domain.session;
 import com.github.fbascheper.dj.console.domain.util.ValidatingBuilder;
 import com.github.fbascheper.dj.console.domain.library.*;
 import jakarta.validation.constraints.NotNull;
-import lombok.Builder;
 import lombok.Singular;
 import java.time.Duration;
 import java.util.List;
 
 /** Session-local copy of a library Track with editable cue points. */
-@Builder(toBuilder = true, buildMethodName = "internalBuild", builderClassName = "Builder")
+@lombok.Builder(toBuilder = true, buildMethodName = "internalBuild", builderClassName = "Builder")
 public record SessionTrack(
         @NotNull Track.TrackId sourceTrackId,
         @NotNull Song song,

@@ -1,7 +1,6 @@
 package com.github.fbascheper.dj.console.domain.library;
 
 import com.github.fbascheper.dj.console.domain.util.ValidatingBuilder;
-import lombok.Builder;
 import lombok.Singular;
 
 import java.util.List;
@@ -11,7 +10,7 @@ import java.util.List;
  * to DJs and MixSessions. Each Track contains its Song and Artist,
  * so the library structure is rooted in Tracks.
  */
-@Builder(toBuilder = true, buildMethodName = "internalBuild", builderClassName = "Builder")
+@lombok.Builder(toBuilder = true, buildMethodName = "internalBuild", builderClassName = "Builder")
 public record MusicLibrary(
 
         @Singular

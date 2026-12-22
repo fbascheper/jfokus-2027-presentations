@@ -2,7 +2,6 @@ package com.github.fbascheper.dj.console.domain.session;
 
 import com.github.fbascheper.dj.console.domain.util.ValidatingBuilder;
 import jakarta.validation.constraints.NotBlank;
-import lombok.Builder;
 
 import java.util.Comparator;
 import java.util.List;
@@ -12,7 +11,7 @@ import java.util.function.Predicate;
 /**
  * The DJ who mixes tracks in {@link MixSession}-instances.
  */
-@Builder(toBuilder = true, buildMethodName = "internalBuild", builderClassName = "Builder")
+@lombok.Builder(toBuilder = true, buildMethodName = "internalBuild", builderClassName = "Builder")
 public record DiscJockey(
 
         @NotBlank

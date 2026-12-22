@@ -3,7 +3,6 @@ package com.github.fbascheper.dj.console.domain.library;
 import com.github.fbascheper.dj.console.domain.util.ValidatingBuilder;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import lombok.Builder;
 
 import java.util.UUID;
 
@@ -11,7 +10,7 @@ import java.util.UUID;
  * A song performed by a specific {@link Artist}.
  * Immutable and identified by a SongId.
  */
-@Builder(
+@lombok.Builder(
         toBuilder = true,
         buildMethodName = "internalBuild",
         builderClassName = "Builder"
