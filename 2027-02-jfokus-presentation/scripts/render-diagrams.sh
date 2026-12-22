@@ -9,12 +9,14 @@ set -euo pipefail
 mkdir -p diagram-assets
 
 # ── Mermaid dark-theme config ────────────────────────────────────────────────
-# Matches the spring-graphql.css dark palette (#1e1e2e background).
-# Presentation target: 16:9 widescreen (1920×1080). Diagrams are rendered at
-# 1600px wide so they fill a slide without upscaling artefacts.
+# Matches the theme.css dark palette (#1e1e2e background).
+# Presentation target: 16:9 widescreen (1920×1080). Diagrams get a 1600px
+# max-width (mmdc --size, which replaced --width in mermaid-cli 12).
 MMDC_CONFIG="scripts/mermaid-dark.json"
 MMDC_BG="#1e1e2e"
-MMDC_WIDTH=1600
+MMDC_SIZE=1600
+# System Chrome: .npmrc skips the download of the Chrome build Puppeteer expects.
+MMDC_PUPPETEER_CONFIG="scripts/puppeteer-config.json"
 
 # Function to compute hash of a file (works on macOS and Linux)
 compute_hash() {
@@ -28,13 +30,17 @@ compute_hash() {
   fi
 }
 
-# Combined hash: source file + mermaid config (so theme changes force re-render)
+# mermaid-cli version: part of the hash, so upgrading Mermaid re-renders every diagram once
+MMDC_VERSION=$(mmdc --version)
+
+# Combined hash: source file + mermaid config + mermaid-cli version
+# (so theme changes and Mermaid upgrades force a re-render)
 compute_combined_hash() {
   local src="$1"
   local h_src h_cfg
   h_src=$(compute_hash "$src")
   h_cfg=$(compute_hash "$MMDC_CONFIG")
-  echo "${h_src}+${h_cfg}"
+  echo "${h_src}+${h_cfg}+mmdc-${MMDC_VERSION}"
 }
 
 # Function to read stored hash from .sha256 sidecar file
@@ -86,7 +92,7 @@ while IFS= read -r -d '' file; do
   # Re-render if: source changed, config changed, output missing, or no hash stored
   if [[ "$current_hash" != "$stored_hash" ]] || [[ ! -f "$out" ]]; then
     mkdir -p "$(dirname "$out")"
-    mmdc -i "$file" -o "$out" -t dark -b "$MMDC_BG" -c "$MMDC_CONFIG" --width "$MMDC_WIDTH"
+    mmdc -i "$file" -o "$out" -t dark -b "$MMDC_BG" -c "$MMDC_CONFIG" --size "$MMDC_SIZE" -p "$MMDC_PUPPETEER_CONFIG"
     store_hash "$file" "$current_hash"
     ((RENDERED++))
   fi

@@ -3,7 +3,7 @@
 
 One endpoint. One fixed fat shape. Every client gets everything — whether they need it or not.
 
-<div style="display:flex; flex-direction:column; align-items:center; gap:0.5em; margin-top:0.6em; height:52vh; box-sizing:border-box;">
+<div style="display:flex; flex-direction:column; align-items:center; gap:0.5em; margin-top:0.6em; height:min(52vh, 500px); box-sizing:border-box;">
 
   <button id="rest-fetch-btn"
      onclick="(function(){
@@ -42,7 +42,7 @@ One endpoint. One fixed fat shape. Every client gets everything — whether they
        style="background:#272822; color:#9090aa;
               border:1px solid #3a3a4a; border-radius:5px;
               font-size:0.62em; padding:0.6em 0.8em; width:96%;
-              height:44vh; overflow-y:auto; flex-shrink:0; flex-grow:1;
+              height:min(44vh, 410px); overflow-y:auto; flex-shrink:0; flex-grow:1;
               white-space:pre; font-family:monospace; margin:0;">// live response — click button above to load</pre>
 
 </div>

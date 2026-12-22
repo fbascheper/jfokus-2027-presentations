@@ -1,5 +1,5 @@
 <!-- .slide: data-background-image="theme/background-images/01-title-background.jpg" data-background-size="cover" data-background-opacity="0.20" -->
-# Spring Time: From REST to GraphQL
+# From REST to real-time GraphQL
 
 ## Today's journey — in four acts
 
@@ -14,7 +14,7 @@
 <!-- DELIVERY CUE — say the title out loud once, then reveal each act with a click and one sentence. Total: 60 seconds.
 
 - Title beat (no click yet)
-  - "Spring I/O, April, Barcelona — Spring Time."
+  - "JFokus, February, Stockholm — time to drop the beat."
   - Pause one second, then: "This is a migration story. Here's how it goes."
 
 - Click 1 — Why

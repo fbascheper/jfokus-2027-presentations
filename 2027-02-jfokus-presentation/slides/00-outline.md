@@ -1,4 +1,4 @@
-# Slide Outline — From REST to GraphQL
+# Slide Outline — Drop the beat: real-time GraphQL with Spring, WebSockets and microfrontends
 # Single source of truth for the deck. Do NOT edit titles without updating file names.
 # Files live in act-scoped subdirectories: slides/act-NN-descriptive-words/NN-short-name.md
 # Numbering resets per act. Adding slides to one act never renumbers another.
@@ -7,7 +7,7 @@
 
 ## Act 0 — Opening (no interstitial)
 
-act-00-opening/01-title.md      | From REST to GraphQL       | slide-title.md  | PE+FS
+act-00-opening/01-title.md      | Drop the beat              | slide-title.md  | PE+FS
 act-00-opening/02-about-us.md   | About Us                   | slide-image.md  | PE+FS
 
 ---
@@ -15,7 +15,7 @@ act-00-opening/02-about-us.md   | About Us                   | slide-image.md  |
 ## Act 1 — Why GraphQL?
 
 act-01-why-graphql/01-the-app-live.md           | Watch This                          | slide-text.md       | PE
-act-01-why-graphql/02-talk-roadmap.md           | Spring Time: From REST to GraphQL   | slide-text.md       | PE
+act-01-why-graphql/02-talk-roadmap.md           | From REST to real-time GraphQL      | slide-text.md       | PE
 act-01-why-graphql/03-rest-still-works.md       | REST Still Works — Until It Doesn't | slide-text.md       | PE
 act-01-why-graphql/04-rest-cost.md              | The REST Tax                        | slide-code.md       | PE
 act-01-why-graphql/05-why-graphql.md            | What if the client could write the question? | slide-text.md       | PE
@@ -77,8 +77,14 @@ act-06-wrapup/05-right-tool.md                  | Use the Right Tool          | 
 
 ---
 
-## Act 7 — Thank You (no interstitial)
+## Act 90 — Thank You (no interstitial)
 
-act-07-thank-you/01-questions.md            | Questions?           | slide-image.md
-act-07-thank-you/02-thank-you-word-cloud.md | Thank You Word Cloud | slide-image.md
-act-07-thank-you/03-thank-you.md            | Thank You            | slide-image.md
+act-90-thank-you/01-questions.md            | Questions?           | slide-image.md
+act-90-thank-you/02-thank-you-word-cloud.md | Thank You Word Cloud | slide-image.md
+act-90-thank-you/03-thank-you.md            | Thank You            | slide-image.md
+
+---
+
+## Act 99 — Backup
+
+<!-- Spare slides for Q&A; act-99-backup/ is empty for now. -->

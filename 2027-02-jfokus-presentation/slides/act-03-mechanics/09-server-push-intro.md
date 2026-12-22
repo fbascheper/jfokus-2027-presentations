@@ -13,7 +13,7 @@ public Flux<MixSession> mixSessionUpdated(@Argument UUID id) {
 }
 ```
 
-<div class="fragment fade-in" data-fragment-index="1" style="margin-top:0; padding-top:1.6em; border-top:1px solid rgba(255,255,255,0.12);">
+<div class="fragment fade-in" data-fragment-index="1" style="margin-top:0; padding-top:0.6em; border-top:1px solid rgba(255,255,255,0.12);">
 
 ### ⚙️ Service — mutation produces the same `MixSession`
 ```java

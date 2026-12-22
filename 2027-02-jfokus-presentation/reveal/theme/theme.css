@@ -1,12 +1,11 @@
 /**
- * spring-graphql.css
- * Custom Reveal.js theme for "Stop REST-ing: A Practical Journey to Spring GraphQL"
- * Spring I/O 2026
+ * theme.css
+ * Custom Reveal.js theme for the presentation template
  *
  * Design goals:
  *  - Dark background (#1e1e2e) — easy on cinema/projector screens, no glare
  *  - Light body text (#e8e8f0) — high contrast without harsh pure white
- *  - Spring green (#6db33f) accents: h1 underline, links, progress bar
+ *  - Green accent (#6db33f, --accent): h1 underline, links, progress bar
  *  - h2 subdued — acts as a section label, not a competitor to the title
  *  - Code blocks: Monokai dark palette, generous max-height
  */
@@ -16,9 +15,9 @@
 
 /* ── Design tokens ───────────────────────────────────────────────────────── */
 :root {
-  --spring-green:       #6db33f;
-  --spring-green-light: #8ecf5a;   /* brighter variant for dark bg links    */
-  --spring-green-dark:  #4a7c27;
+  --accent:       #6db33f;
+  --accent-light: #8ecf5a;   /* brighter variant for dark bg links    */
+  --accent-dark:  #4a7c27;
 
   --slide-bg:           #1e1e2e;   /* deep charcoal — not pure black        */
   --body-color:         #e8e8f0;   /* light grey — easier than pure white   */
@@ -26,15 +25,15 @@
   --muted-color:        #9090aa;   /* de-emphasised text, labels            */
   --code-bg:            #272822;   /* Monokai background                    */
   --code-border:        #3a3a4a;   /* subtle border on code blocks          */
-  --inline-code-color:  #8ecf5a;   /* Spring green — stands out on dark bg  */
+  --inline-code-color:  #8ecf5a;   /* accent — stands out on dark bg  */
 
   /* Override base theme sizes */
   --r-background-color:    var(--slide-bg);
   --r-main-color:          var(--body-color);
   --r-heading-color:       var(--heading-color);
-  --r-link-color:          var(--spring-green-light);
-  --r-link-color-hover:    var(--spring-green);
-  --r-link-color-dark:     var(--spring-green-dark);
+  --r-link-color:          var(--accent-light);
+  --r-link-color-hover:    var(--accent);
+  --r-link-color-dark:     var(--accent-dark);
   --r-selection-background-color: #4a7c27;
   --r-selection-color:     #ffffff;
 
@@ -56,7 +55,7 @@
   color: var(--body-color);
 }
 
-/* ── h1: compact + Spring green underline ───────────────────────────────── */
+/* ── h1: compact + accent underline ───────────────────────────────── */
 .reveal h1 {
   font-size:      var(--r-heading1-size);
   font-weight:    700;
@@ -64,7 +63,7 @@
   text-transform: none;
   padding-bottom: 0.25em;
   margin-bottom:  0.5em;
-  border-bottom:  3px solid var(--spring-green);
+  border-bottom:  3px solid var(--accent);
   text-shadow:    none;
 }
 
@@ -104,10 +103,33 @@
   margin-left: 1.2em;
 }
 
+/* Breathing room before every top-level bullet (also separates the first one from
+ * the h2 above it); nested bullets stay tight under their parent. */
+.reveal ul > li,
+.reveal ol > li {
+  margin-top: 0.6em;
+}
+
+.reveal li ul > li,
+.reveal li ol > li {
+  margin-top: 0;
+}
+
 /* ── Code blocks (Monokai palette) ──────────────────────────────────────── */
+/*
+ * font-size is absolute on purpose. As an em it resolved against the PARENT, so any
+ * wrapper that shrank its text (a two-column grid, a fragment at 0.78em) shrank the code
+ * inside it a second time — column code rendered ~20% smaller than the same code on a
+ * full-width slide. calc() pins every block to one size wherever it sits. Reveal scales
+ * .slides with a CSS transform, so absolute px still scale to the projector.
+ *
+ * To make one block smaller — a column holding unusually long lines — set --code-scale on
+ * its container: style="--code-scale:0.53". Sweep for the largest value that does not clip;
+ * 0.62 is parity with a full-width block.
+ */
 .reveal pre {
   width:         96%;
-  font-size:     0.62em;
+  font-size:     calc(var(--r-main-font-size) * var(--code-scale, 0.62));
   box-shadow:    none;
   border:        1px solid var(--code-border);
   border-radius: 5px;
@@ -119,6 +141,29 @@
   padding:    0.6em 0.8em;
   background: var(--code-bg);
   color:      #f8f8f2;    /* Monokai default text */
+}
+
+/* ── Two-column slide layout ─────────────────────────────────────────────── */
+/*
+ * Replaces the inline style="display:grid;…" wrapper that was copy-pasted across
+ * 17 slides and had drifted into four different font sizes (0.85 / 0.82 / 0.80 / 0.67).
+ *
+ * Column code is NOT shrunk by this wrapper — see the .reveal pre rule above. Slides whose
+ * columns hold long lines cap their code with style="--code-scale:N" on this element.
+ */
+.reveal .two-col {
+  display:               grid;
+  grid-template-columns: 1fr 1fr;
+  gap:                   0.5em;
+  font-size:             0.82em;
+  margin-top:            0.3em;
+}
+
+/* Dense variant — two wide tables, no code (e.g. an agenda slide) */
+.reveal .two-col.dense {
+  gap:        0.4em;
+  font-size:  0.67em;
+  margin-top: 0.5em;
 }
 
 /* ── Inline code ─────────────────────────────────────────────────────────── */
@@ -133,21 +178,21 @@
 
 /* ── Links ───────────────────────────────────────────────────────────────── */
 .reveal a {
-  color: var(--spring-green-light);
+  color: var(--accent-light);
 }
 
 .reveal a:hover {
-  color: var(--spring-green);
+  color: var(--accent);
 }
 
 /* ── Progress bar accent ─────────────────────────────────────────────────── */
 .reveal .progress {
   background: rgba(255,255,255,0.08);
-  color:      var(--spring-green);
+  color:      var(--accent);
 }
 
 .reveal .controls {
-  color: var(--spring-green);
+  color: var(--accent);
 }
 
 /* ── Diagram images: constrain to slide area ─────────────────────────────── */
@@ -172,7 +217,7 @@
   font-size:      2em;
   margin-top:     0.4em;
   margin-bottom:  0.2em;
-  border-bottom:  3px solid var(--spring-green);
+  border-bottom:  3px solid var(--accent);
   padding-bottom: 0.2em;
 }
 
@@ -237,7 +282,7 @@
   height:        360px;
   object-fit:    cover;
   border-radius: 50%;
-  border:        3px solid var(--spring-green);
+  border:        3px solid var(--accent);
   margin-bottom: 0.5em;
   display:       block !important;
   box-shadow:    0 4px 16px rgba(0,0,0,0.5);
@@ -255,7 +300,7 @@
 
 .speaker-role {
   font-size: 0.7em;
-  color:     var(--spring-green-light);
+  color:     var(--accent-light);
 }
 
 .speaker-org {
@@ -290,19 +335,19 @@
   font-variant:     small-caps;
   letter-spacing:   0.12em;
   color:            var(--heading-color);
-  border-bottom:    2px solid var(--spring-green);
+  border-bottom:    2px solid var(--accent);
   padding-bottom:   0.1em;
   margin-top:       0;
   margin-bottom:    0.2em;
   text-shadow:      0 2px 12px rgba(0,0,0,0.6);
 }
 
-.thankyou-spring-logo {
+.thankyou-logo {
   text-align:    center;
   margin-bottom: 0.6em;
 }
 
-.thankyou-spring-logo img {
+.thankyou-logo img {
   height:     44px;
   width:      auto;
   display:    inline-block !important;
@@ -337,7 +382,7 @@
   height:        90px;
   display:       inline-block !important;
   border-radius: 6px;
-  border:        2px solid var(--spring-green);
+  border:        2px solid var(--accent);
   background:    #f4f4f8;
   padding:       4px;
   box-shadow:    0 2px 8px rgba(0,0,0,0.4);
@@ -361,8 +406,9 @@
   object-fit: contain;
   margin:     0 auto;
 }
-.reveal section .diagram-frame.diagram-tall  img { max-height: 70vh; }
+.reveal section .diagram-frame.diagram-tall  img { max-height: min(70vh, 560px); }  /* px cap: vh is not scaled with the 700px-high slide */
 .reveal section .diagram-frame.diagram-short img { max-height: 45vh; }
+.reveal section .diagram-frame.diagram-captioned img { max-height: 60vh; }  /* tall image + link caption below */
 
 /* ── Presenter tag — top-right corner of each slide ─────────────────────── */
 /*
@@ -377,7 +423,7 @@
   font-size:     0.55em;
   font-weight:   700;
   letter-spacing: 0.08em;
-  color:         rgba(109, 179, 63, 0.55);   /* spring-green at low opacity  */
+  color:         rgba(109, 179, 63, 0.55);   /* accent at low opacity  */
   pointer-events: none;
   user-select:   none;
   line-height:   1;
@@ -385,7 +431,7 @@
 
 /* ── Tables ──────────────────────────────────────────────────────────────── */
 .reveal table th {
-  border-bottom: 2px solid var(--spring-green);
+  border-bottom: 2px solid var(--accent);
   color:         var(--heading-color);
 }
 
@@ -397,7 +443,7 @@
 /* ── Blockquotes ─────────────────────────────────────────────────────────── */
 .reveal blockquote {
   background: rgba(255,255,255,0.04);
-  border-left: 3px solid var(--spring-green);
+  border-left: 3px solid var(--accent);
   box-shadow:  none;
   color:       var(--muted-color);
   font-style:  italic;
@@ -427,7 +473,7 @@
 }
 
 #act-label {
-  color:           var(--spring-green);
+  color:           var(--accent);
   letter-spacing:  0.03em;
 }
 
@@ -447,7 +493,7 @@
 
 /* ── Microfrontend hero slides (Act 4) — gradient bg + framed diagram ───────── */
 .reveal .slides section.mfe-slide h1 {
-  border-bottom: 3px solid var(--spring-green);
+  border-bottom: 3px solid var(--accent);
   padding-bottom: 0.2em;
   margin-bottom:  0.35em;
   color:          var(--heading-color);
@@ -465,7 +511,7 @@
 }
 
 .reveal .mfe-hero-accent {
-  color:       var(--spring-green-light);
+  color:       var(--accent-light);
   font-weight: 700;
 }
 
@@ -481,7 +527,7 @@
 }
 
 .reveal .mfe-bridge strong {
-  color: var(--spring-green-light);
+  color: var(--accent-light);
 }
 
 .reveal .mfe-diagram-frame {
@@ -514,7 +560,7 @@
 
 /* Bridge slide — Act 4 (MFE → API strategy) */
 .reveal .slides section.bridge-slide h1 {
-  border-bottom: 3px solid var(--spring-green);
+  border-bottom: 3px solid var(--accent);
   padding-bottom: 0.2em;
   margin-bottom:  0.55em;
   color:          var(--heading-color);
@@ -532,7 +578,7 @@
 }
 
 .reveal .bridge-lead strong {
-  color: var(--spring-green-light);
+  color: var(--accent-light);
 }
 
 .reveal .bridge-hint {
@@ -544,7 +590,7 @@
 }
 
 /* ── Demo button glow animations ────────────────────────────────────────────── */
-/* pulse-glow: Spring green — used by GraphiQL demo buttons                     */
+/* pulse-glow: accent — used by GraphiQL demo buttons                     */
 @keyframes pulse-glow {
   0%, 100% { box-shadow: 0 0 22px rgba(65,195,157,0.4),  0 0 6px  rgba(65,195,157,0.2);  }
   50%       { box-shadow: 0 0 36px rgba(65,195,157,0.7),  0 0 14px rgba(65,195,157,0.4);  }
@@ -574,3 +620,214 @@
   }
 }
 
+
+/* ══ Additions carried over from earlier decks ══════════════════════════════════ */
+
+/* ── Screenshots with highlight boxes and callouts ──────────────────────────── */
+/* Positions are percentages of the image, taken from the WIP deck.           */
+.reveal .shot {
+  position: relative;
+  margin:   0 auto;
+}
+
+/* Room between a subheader and the screenshot below it */
+.reveal h2 + .shot {
+  margin-top: 1em;
+}
+
+.reveal section .shot img {
+  width:      100%;
+  height:     auto;
+  max-width:  100%;
+  max-height: none;
+  display:    block;
+  border:     1px solid #3a3a4a;
+}
+
+.reveal .shot .hl {
+  position:      absolute;
+  border:        4px solid #FF2600;
+  border-radius: 10px;
+  box-sizing:    border-box;
+}
+
+.reveal .shot-caption {
+  text-align: center;
+  font-size:  0.55em;
+  margin-top: 0.4em;
+}
+
+.reveal .callout {
+  background:    #FFD84D;
+  color:         #1e1e2e;
+  font-weight:   600;
+  font-size:     1.06em;   /* was 0.85em, +25% */
+  line-height:   1.3;
+  text-align:    center;
+  padding:       0.5em 0.7em;
+  border-radius: 8px;
+  box-shadow:    0 4px 16px rgba(0,0,0,0.45);
+}
+
+.reveal .callout code {
+  background: transparent;
+  border:     none;
+  color:      inherit;
+  font-family: inherit;
+  font-size:   inherit;
+  padding:     0;
+}
+
+.reveal .callout.overlay {
+  position:   absolute;
+  box-sizing: border-box;
+  left:       50%;                 /* centred on the image (= horizontally on the slide) */
+  top:        50%;
+  transform:  translate(-50%, -50%);
+  width:      max-content;         /* keep the authored <br> line breaks */
+}
+
+.reveal .callout.big {
+  background: #60D937;
+  font-size:  1.5em;
+}
+
+/* Screencast video, same footprint as the screenshots */
+.reveal .screencast {
+  width:  94%;
+  margin: 1em auto 0;
+}
+
+.reveal .screencast video {
+  width:      100%;
+  max-height: 60vh;
+  display:    block;
+  border:     1px solid #3a3a4a;
+  background: #000;
+}
+
+/* Banner callout centred on top of the bullets: wrap the list and the banner in .banner-host */
+.reveal .banner-host {
+  position: relative;
+}
+
+.reveal .callout.banner {
+  position:   absolute;
+  top:        50%;
+  left:       50%;
+  transform:  translate(-50%, -50%);
+  z-index:    10;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+}
+
+/* Bullets on the left, a callout or logo on the right */
+.reveal .callout-row {
+  display:               grid;
+  grid-template-columns: 1fr auto;
+  gap:                   1.5em;
+  align-items:           center;
+}
+
+.reveal section .callout-row .side-logo {
+  width:      220px;
+  max-height: none;
+}
+
+/* ── DEMO slide ───────────────────────────────────────────────────────────── */
+.reveal section.demo-slide h1 {
+  font-size:     4em;
+  border-bottom: none;
+}
+
+/* Small label above a code block in a two-column code slide */
+.reveal .code-label {
+  font-size:     0.7em;
+  color:         var(--accent-light);
+  text-align:    left;
+  margin:        0.5em 0 0 2%;
+}
+
+.reveal .code-label + pre {
+  margin-top: 0.2em;
+}
+
+/* Screenshots stacked on one spot: each next image fades in over the previous one */
+.reveal .shot-stack > img + img {
+  position: absolute;
+  top:      0;
+  left:     0;
+}
+
+/* A code block between bullets: narrower, centred, close to its bullet */
+.reveal .inline-code {
+  width:  62%;
+  margin: 0.3em auto 0.2em;
+}
+
+.reveal .inline-code pre {
+  width:  100%;
+  margin: 0;
+}
+
+/* Bullets with code blocks between them: one left edge for bullets and code */
+.reveal section.code-steps > ul {
+  display: block;
+  width:   72%;
+  margin:  0.4em auto 0;
+}
+
+.reveal section.code-steps .inline-code {
+  width: calc(72% - 1.5em);
+  margin-left: calc(14% + 1.5em);
+}
+
+/* Two code blocks side by side inside a code step */
+.reveal .inline-code .two-col {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: 0;
+  gap:        0.4em;
+  font-size:  1em;
+}
+
+/* Breathing room between stacked pairs (e.g. valid JSON + output, then faulty JSON + output) */
+.reveal .inline-code .two-col + .two-col {
+  margin-top: 0.8em;
+}
+
+/* Square artwork under a title (Look around the corner).
+ * Click 1 slides the cat to the left edge, so it peeks around the corner
+ * at the bullets that appear on the right (clicks 2 and 3). */
+.reveal .corner-stage {
+  position: relative;
+  height:   440px;
+  margin:   0.6em 0 0;
+}
+.reveal section img.corner-art {
+  display:    block;
+  height:     440px;
+  width:      auto;
+  margin:     0 auto;
+  border:     0;
+  box-shadow: none;
+}
+/* A fragment that is always visible: its step only moves it */
+.reveal .slides section .fragment.corner-shift {
+  opacity:    1;
+  visibility: inherit;
+  transform:  translateX(0);
+  transition: transform 0.8s ease-in-out;
+}
+.reveal .slides section .fragment.corner-shift.visible {
+  transform: translateX(-260px);
+}
+.reveal .corner-stage .corner-points {
+  position:  absolute;
+  top:       50%;
+  right:     0;
+  width:     470px;
+  margin:    0;
+  transform: translateY(-50%);
+}
+.reveal .corner-stage .corner-points li {
+  margin: 0.4em 0;
+}

@@ -19,9 +19,7 @@
 
 # Thank You !
 
-<div class="thankyou-spring-logo">
-  <img src="diagram-images/spring-io-logo.png" alt="Spring I/O">
-</div>
+<div class="title-slide-context">JFokus · Stockholm · 2027</div>
 
 <div class="speakers-row thankyou-speakers">
 

@@ -1,9 +1,10 @@
 {
-  "name": "spring-graphql-reveal-deck",
+  "name": "jfokus-2027-drop-the-beat-deck",
   "private": true,
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "help": "node -e \"console.log('\\nUsage:\\n  npm run present        — full build + serve at http://localhost:8000\\n  npm run build          — render diagrams, copy assets, build slides.md\\n  npm run build:slides   — rebuild slides.md only (fast, no diagram render)\\n  npm run serve          — serve already-built reveal/ at http://localhost:8000\\n  npm run render:diagrams— re-render changed Mermaid diagrams to SVG\\n  npm run export:pdf     — full build + export PDF (starts the server when needed)\\n\\nNode: export PATH=/opt/homebrew/opt/node@24/bin:$PATH\\n')\"",
     "render:diagrams": "./scripts/render-diagrams.sh",
     "check:diagrams": "node ./scripts/check-diagrams.mjs",
     "copy:reveal": "./scripts/copy-reveal-assets.sh",
@@ -11,11 +12,13 @@
     "build:slides": "node ./scripts/build-slides.mjs",
     "build": "npm run render:diagrams && npm run check:diagrams && npm run copy:reveal && npm run copy:diagrams && npm run build:slides",
     "serve": "npx http-server ./reveal -p 8000 -c-1",
-    "present": "npm run build && npm run serve"
+    "present": "npm run build && npm run serve",
+    "export:pdf": "npm run build && ./scripts/export-pdf.sh"
   },
   "devDependencies": {
-    "@mermaid-js/mermaid-cli": "^11.0.0",
+    "@mermaid-js/mermaid-cli": "^12.2.0",
+    "decktape": "^3.17.0",
     "http-server": "^14.1.1",
-    "reveal.js": "^5.2.1"
+    "reveal.js": "^6.0.2"
   }
 }

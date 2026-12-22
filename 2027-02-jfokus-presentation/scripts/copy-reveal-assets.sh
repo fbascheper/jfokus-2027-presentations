@@ -1,4 +1,4 @@
-#!/usr/bin/env sh
+#!/bin/sh
 set -e
 
 SRC="node_modules/reveal.js"
@@ -17,31 +17,33 @@ cp "$SRC/dist/reset.css"  "$DEST/"
 mkdir -p "$DEST/theme"
 cp -R "$SRC/dist/theme/"* "$DEST/theme/"
 
-# Theme fonts (required by white.css)
+# Theme fonts (required by white.css) — Reveal.js 6.x moved these from dist/theme/fonts to css/theme/fonts
 mkdir -p "$DEST/theme/fonts"
-cp -R "$SRC/dist/theme/fonts/"* "$DEST/theme/fonts/"
+cp -R "$SRC/css/theme/fonts/"* "$DEST/theme/fonts/"
 
-# Plugins (Reveal.js 5.x layout)
-mkdir -p "$DEST/plugin"
-cp -R "$SRC/plugin/markdown"  "$DEST/plugin/"
-cp -R "$SRC/plugin/notes"     "$DEST/plugin/"
-cp -R "$SRC/plugin/highlight" "$DEST/plugin/"
+# Plugins (Reveal.js 6.x flat dist/plugin/<name>.js layout — no more per-plugin subfolders)
+mkdir -p "$DEST/plugin/highlight"
+cp "$SRC/dist/plugin/markdown.js"            "$DEST/plugin/markdown.js"
+cp "$SRC/dist/plugin/notes.js"               "$DEST/plugin/notes.js"
+cp "$SRC/dist/plugin/highlight.js"           "$DEST/plugin/highlight.js"
+cp "$SRC/dist/plugin/highlight/monokai.css"  "$DEST/plugin/highlight/monokai.css"
 
-# Patch speaker-view notes font — the popup embeds all CSS inside notes.js/notes.esm.js;
-# spring-graphql.css cannot reach it.  Targets (from unpatched node_modules source):
+# Patch speaker-view notes font — the popup embeds all CSS inside notes.js;
+# theme.css cannot reach it. Reveal.js 6.x ships notes.js as readable,
+# real multi-line source (no longer a minified one-liner with escaped \n\t
+# sequences), so each rule is patched by matching its preceding line of unique
+# context, then substituting on the next line. Targets (from unpatched source):
 #   1.2em  → 0.85em : .speaker-controls-notes .value  (notes text, all layouts)
 #   1.25em → 0.9em  : #speaker-controls base for wide / tall / notes-only layouts
-#   18px   → 13px   : #speaker-controls base for default layout (anchored on unique context)
-#   16/14/12px → 12/11/10px : default layout @media breakpoints (900px, 1080px, 800px)
-for _f in "$DEST/plugin/notes/notes.js" "$DEST/plugin/notes/notes.esm.js"; do
-  sed -i '' 's/font-size: 1\.2em/font-size: 0.85em/g'  "$_f"
-  sed -i '' 's/font-size: 1\.25em/font-size: 0.9em/g'   "$_f"
-  sed -i '' 's/overflow: auto;\\n\\t\\t\\t\\tfont-size: 18px/overflow: auto;\\n\\t\\t\\t\\tfont-size: 13px/g' "$_f"
-  # Breakpoints: patch smallest value first so earlier replacements are never re-matched
-  sed -i '' 's/layout=\\"default\\"] #speaker-controls {\\n\\t\\t\\t\\t\\tfont-size: 12px/layout=\\"default\\"] #speaker-controls {\\n\\t\\t\\t\\t\\tfont-size: 10px/g' "$_f"
-  sed -i '' 's/layout=\\"default\\"] #speaker-controls {\\n\\t\\t\\t\\t\\tfont-size: 14px/layout=\\"default\\"] #speaker-controls {\\n\\t\\t\\t\\t\\tfont-size: 11px/g' "$_f"
-  sed -i '' 's/layout=\\"default\\"] #speaker-controls {\\n\\t\\t\\t\\t\\tfont-size: 16px/layout=\\"default\\"] #speaker-controls {\\n\\t\\t\\t\\t\\tfont-size: 12px/g' "$_f"
-done
+#   18px   → 13px   : #speaker-controls base for default layout (line after "overflow: auto;")
+#   16/14/12px → 12/11/10px : default layout @media breakpoints (1080px, 900px, 800px)
+_f="$DEST/plugin/notes.js"
+sed -i '' 's/font-size: 1\.2em/font-size: 0.85em/g'  "$_f"
+sed -i '' 's/font-size: 1\.25em/font-size: 0.9em/g'   "$_f"
+sed -i '' '/overflow: auto;/{n;s/font-size: 18px/font-size: 13px/;}' "$_f"
+sed -i '' '/max-width: 1080px/{n;n;s/font-size: 16px/font-size: 12px/;}' "$_f"
+sed -i '' '/max-width: 900px/{n;n;s/font-size: 14px/font-size: 11px/;}' "$_f"
+sed -i '' '/max-width: 800px/{n;n;s/font-size: 12px/font-size: 10px/;}' "$_f"
 echo "✅ Patched speaker-view notes font-size (all layouts)"
 
 # Custom themes — copy last so they overlay the vendor themes
