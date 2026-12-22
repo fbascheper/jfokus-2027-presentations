@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "jfokus_202702",
+  "project_id": "2fcfedd3-88d6-4c74-a2b9-2ce19c04d643"
+}
