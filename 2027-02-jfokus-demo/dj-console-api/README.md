@@ -1,7 +1,7 @@
 # DJ Console API
 
-Spring Boot 4 + Spring GraphQL demo for **Spring I/O 2026**.
-Talk: _"From REST to GraphQL — Stop REST-ing"_.
+Spring Boot 4 + Spring GraphQL demo for **JFokus 2027**.
+Talk: _"Drop the beat: real-time GraphQL with Spring, WebSockets and microfrontends"_.
 
 ## What this demo shows
 
@@ -13,12 +13,12 @@ Talk: _"From REST to GraphQL — Stop REST-ing"_.
 
 ## Quick start
 
-See `CLAUDE.md` at the repository root for all build, run, and test commands,
+See `README.md` at the repository root for all build, run, and test commands,
 and for the PostgreSQL Docker setup.
 
 ## Architecture overview
 
-The high-level architecture is documented in `CLAUDE.md` §Architecture.
+The high-level architecture is documented in `.claude/rules/dj-console-api/architecture.md`.
 Domain model documentation lives alongside the code:
 
 | Package | README |
@@ -78,4 +78,4 @@ mutation CrowdCheered($id: ID!) {
 See `README-pgsql.md` for PostgreSQL Docker setup, schema/seed behaviour, and optional DB reset.
 
 - **Clean dev state:** with default `ddl-auto: create`, restarting the API recreates tables and reloads seeds.
-- **Reset Docker Postgres only:** run `../scripts/reset-djconsole-postgres.sh` from the repo root, then `docker run …` as documented.
+- **Reset Docker Postgres only:** run `../scripts/reset-djconsole-postgres.sh` from this folder, then `docker run …` as documented.

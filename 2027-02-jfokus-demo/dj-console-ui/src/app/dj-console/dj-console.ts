@@ -8,20 +8,13 @@ import {
   signal,
   Type,
   viewChild,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { loadRemoteModule } from '@angular-architects/native-federation';
 import { Apollo } from 'apollo-angular';
-import {
-  filter,
-  finalize,
-  map,
-  merge,
-  switchMap,
-  take,
-  tap,
-} from 'rxjs';
+import { filter, finalize, map, merge, switchMap, take, tap } from 'rxjs';
 import {
   APPLY_RECOVERY,
   CROWD_ENERGY_DROPPED,
@@ -69,12 +62,9 @@ const ACTION_ENERGY_LEVEL: Record<CrowdActionKey, number> = {
 
 @Component({
   selector: 'app-dj-console',
-  imports: [
-    CommonModule,
-    FormsModule,
-    NgComponentOutlet,
-  ],
+  imports: [CommonModule, FormsModule, NgComponentOutlet],
   templateUrl: './dj-console.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './dj-console.scss',
 })
 export class DjConsoleComponent {
@@ -109,7 +99,9 @@ export class DjConsoleComponent {
   readonly trackCount = computed(() => this.session()?.tracks?.length ?? 0);
   /** Demo override: audience-request action should visibly drop session mood to LOW. */
   readonly displaySessionStatus = computed(() =>
-    this.highlightedCrowdAction() === 'requestFromAudience' ? 'LOW' : (this.session()?.status ?? '—'),
+    this.highlightedCrowdAction() === 'requestFromAudience'
+      ? 'LOW'
+      : (this.session()?.status ?? '—'),
   );
   /** Demo energy mapping per crowd action for consistent on-stage storytelling. */
   readonly displayEnergyLevel = computed(() => {
@@ -181,9 +173,7 @@ export class DjConsoleComponent {
         },
         error: (e: unknown) => {
           this.loading.set(false);
-          this.error.set(
-            e instanceof Error ? e.message : 'GraphQL error — check API & proxy.',
-          );
+          this.error.set(e instanceof Error ? e.message : 'GraphQL error — check API & proxy.');
         },
       });
   }
@@ -247,12 +237,7 @@ export class DjConsoleComponent {
   }
 
   recover(): void {
-    this.applyMutation(
-      APPLY_RECOVERY,
-      {},
-      'music/Last phase 1.mp3',
-      'recovery',
-    );
+    this.applyMutation(APPLY_RECOVERY, {}, 'music/Last phase 1.mp3', 'recovery');
   }
 
   /** All deck sound uses the single native audio control bar. */
@@ -325,9 +310,7 @@ export class DjConsoleComponent {
         },
         error: (e: unknown) => {
           this.cheering.set(false);
-          this.error.set(
-            e instanceof Error ? e.message : 'Mutation failed — is the API up?',
-          );
+          this.error.set(e instanceof Error ? e.message : 'Mutation failed — is the API up?');
         },
       });
   }

@@ -5,6 +5,7 @@ import {
   DestroyRef,
   inject,
   signal,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { Apollo, gql } from 'apollo-angular';
@@ -39,7 +40,9 @@ const AUDIENCE_SESSION = gql`
         song {
           title
           audioFile
-          artist { name }
+          artist {
+            name
+          }
         }
         energyLevel
       }
@@ -56,7 +59,9 @@ const AUDIENCE_SESSION_UPDATED = gql`
         song {
           title
           audioFile
-          artist { name }
+          artist {
+            name
+          }
         }
         energyLevel
       }
@@ -69,7 +74,11 @@ const AUDIENCE_VOTE_TALLY = gql`
     voteTally(id: $id) {
       sessionId
       totalVotes
-      choices { slot label votes }
+      choices {
+        slot
+        label
+        votes
+      }
     }
   }
 `;
@@ -79,7 +88,11 @@ const AUDIENCE_VOTE_TALLY_UPDATED = gql`
     crowdVoteTallyUpdated(id: $id) {
       sessionId
       totalVotes
-      choices { slot label votes }
+      choices {
+        slot
+        label
+        votes
+      }
     }
   }
 `;
@@ -89,7 +102,11 @@ const AUDIENCE_RESET_VOTE = gql`
     resetCrowdVote(id: $id) {
       sessionId
       totalVotes
-      choices { slot label votes }
+      choices {
+        slot
+        label
+        votes
+      }
     }
   }
 `;
@@ -103,7 +120,9 @@ const AUDIENCE_APPLY_WINNER = gql`
         song {
           title
           audioFile
-          artist { name }
+          artist {
+            name
+          }
         }
         energyLevel
       }
@@ -140,6 +159,7 @@ interface AudienceQrRow {
   selector: 'app-audience-live-screen',
   imports: [CommonModule],
   templateUrl: './audience-live-screen.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './audience-live-screen.scss',
 })
 export class AudienceLiveScreenComponent {
@@ -287,7 +307,12 @@ export class AudienceLiveScreenComponent {
                   margin: 1,
                   color: { dark: '#0a0a0f', light: '#f4efe6' },
                 });
-                return { slot: c.slot, label: c.label, url: voteUrl, qrDataUrl } satisfies AudienceQrRow;
+                return {
+                  slot: c.slot,
+                  label: c.label,
+                  url: voteUrl,
+                  qrDataUrl,
+                } satisfies AudienceQrRow;
               }),
             ),
           );
@@ -329,7 +354,10 @@ export class AudienceLiveScreenComponent {
     this.winnerTrackTitle.set(null);
     this.voteCountdown.set(10);
     this.countdownSub = timer(0, 1000)
-      .pipe(take(11), map((i) => 10 - i))
+      .pipe(
+        take(11),
+        map((i) => 10 - i),
+      )
       .subscribe((v) => {
         this.voteCountdown.set(v);
         if (v === 0) {

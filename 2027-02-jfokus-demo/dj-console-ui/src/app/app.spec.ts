@@ -1,15 +1,17 @@
 import { Provider } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
 import { provideApollo } from 'apollo-angular';
 
 import { App } from './app';
+import { routes } from './app.routes';
 import { createApolloOptions } from './graphql/graphql.provider';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [...(provideApollo(createApolloOptions) as Provider[])],
+      providers: [provideRouter(routes), ...(provideApollo(createApolloOptions) as Provider[])],
     }).compileComponents();
   });
 
@@ -21,6 +23,7 @@ describe('App', () => {
 
   it('should render DJ console heading', async () => {
     const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/');
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('.deck__title')?.textContent).toContain('DJ Console');

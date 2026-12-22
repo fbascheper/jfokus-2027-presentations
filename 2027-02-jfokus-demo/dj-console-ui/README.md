@@ -1,10 +1,10 @@
 # DJ Console UI
 
-Angular 21 **zoneless** app (signals + Apollo Client) for the Spring GraphQL DJ demo: queries and mutations over HTTP, subscriptions over **graphql-ws** (proxied to the API).
+Angular 22 **zoneless** app (signals + Apollo Client) for the Spring GraphQL DJ demo: queries and mutations over HTTP, subscriptions over **graphql-ws** (proxied to the API).
 
 ## Prerequisites
 
-1. PostgreSQL and the Spring Boot API on **port 8080** (see repo root `CLAUDE.md` or `../dj-console-api`).
+1. PostgreSQL and the Spring Boot API on **port 8080** (see repo root `README.md` or `../dj-console-api`).
 2. From this folder:
 
 ```bash
@@ -51,7 +51,7 @@ If you only tunnel **:4200**, open the **DJ console** at **`http://localhost:420
 
 **Order (do this every time before a demo):**
 
-1. **PostgreSQL** running (e.g. Docker on `localhost:5432`, DB `djconsole` — see repo root `CLAUDE.md`).
+1. **PostgreSQL** running (e.g. Docker on `localhost:5432`, DB `djconsole` — see repo root `README.md`).
 2. **API:** from `dj-console-api/`: `mvn spring-boot:run` (wait until it listens on **8080**).
 3. **Angular:** from `dj-console-ui/`: `npm install` once, then either:
    - **Local only (no phones):** `ng serve` → open `http://localhost:4200/`.

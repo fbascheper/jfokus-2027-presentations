@@ -1,5 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  signal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { Apollo } from 'apollo-angular';
@@ -12,6 +19,7 @@ import { CAST_CROWD_VOTE, CURRENT_MIX_SESSION } from '../graphql/operations';
   selector: 'app-crowd-vote-page',
   imports: [CommonModule],
   templateUrl: './crowd-vote-page.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './crowd-vote-page.scss',
 })
 export class CrowdVotePageComponent {
@@ -70,9 +78,7 @@ export class CrowdVotePageComponent {
         error: (e: unknown) => {
           this.loading.set(false);
           this.done.set(false);
-          this.error.set(
-            e instanceof Error ? e.message : 'Vote failed — check network and API.',
-          );
+          this.error.set(e instanceof Error ? e.message : 'Vote failed — check network and API.');
         },
       });
   }
