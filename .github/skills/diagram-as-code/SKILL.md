@@ -22,7 +22,7 @@ This ensures:
 
 ## Choosing format
 - Mermaid (.mmd): flows, sequences, architecture, request paths
-- PlantUML (.puml): UML class diagrams, aggregates, domain structure
+- PlantUML (.puml): only when Mermaid cannot express the diagram
 
 ## Rules
 - Prefer intent over completeness
@@ -32,10 +32,9 @@ This ensures:
 - Avoid low-level implementation details
 
 ## Areas
-- architecture/
-- flows/
-- domain/
-- graphql/
+- architecture/ — microfrontends, BFF
+- domain/ — music library and session model
+- spring-graphql/ — request flows, subscriptions, act context maps
 
 ## Mandatory Output Pattern (Image Slides)
 
@@ -74,10 +73,7 @@ When creating or updating a slide that includes a diagram:
   - sequences
   - request / execution paths
   - architecture overviews
-- Use **PlantUML (.puml)** for:
-  - UML-style class diagrams
-  - aggregates
-  - domain structure
+- Use **PlantUML (.puml)** only when Mermaid cannot express the diagram
 
 ## Anti‑Patterns
 - Inline diagram code inside slides

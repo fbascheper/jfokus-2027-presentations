@@ -7,7 +7,7 @@ Whenever Claude generates or modifies:
 - Spring GraphQL controllers or resolvers
 - GraphQL subscriptions or configuration
 - Subscription publishers (`graphql/*Publisher.java`)
-- GraphQL DTOs (`graphql/dto/*.java`)
+- Records exposed through the schema outside the domain (`service/VoteTally.java`, `service/VoteChoice.java`)
 
 Claude MUST:
 1. Complete the implementation

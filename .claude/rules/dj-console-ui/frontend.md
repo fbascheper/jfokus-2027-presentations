@@ -10,9 +10,9 @@ The frontend is a **Module Federation (Native Federation)** workspace with three
 
 | App | Port | Purpose |
 |---|---|---|
-| `dj-console-ui` (shell) | default | Main DJ console and audience screen |
-| `mfe-crowd-vote` | separate | QR crowd voting micro-frontend |
-| `mfe-spotlight` | separate | GraphQL client spotlight micro-frontend |
+| `dj-console-ui` (shell) | 4200 | Main DJ console and audience screen |
+| `mfe-crowd-vote` | 4201 | QR crowd voting micro-frontend |
+| `mfe-spotlight` | 4202 | GraphQL client spotlight micro-frontend |
 
 - `npm run start:all` runs all three concurrently (required for full functionality)
 - Module Federation is provided by `@angular-architects/native-federation`
@@ -32,7 +32,7 @@ The frontend is a **Module Federation (Native Federation)** workspace with three
 ## Architecture
 - Use services for GraphQL communication
 - Keep components declarative and thin
-- MFE apps share GraphQL provider configuration from the shell where applicable
+- `mfe-crowd-vote` has its own `graphql.provider.ts`; `mfe-spotlight` has no Apollo provider
 - Use Angular **signals** and `computed()` for reactive UI state — not RxJS subjects in components
 - Use `takeUntilDestroyed()` for subscription lifecycle management in components
 

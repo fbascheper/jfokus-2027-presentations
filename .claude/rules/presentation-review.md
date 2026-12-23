@@ -18,7 +18,7 @@ Claude MUST:
 1. Complete the implementation
 2. Spawn the `presentation-reviewer` agent, passing the list of changed files and a summary of what changed
 3. Present the full review results to the user
-4. If any slides are factually incorrect, **propose** the corrected slide content to the user — do NOT edit any file under `2027-02-jfokus-presentation/` unless the user explicitly asks
+4. File each factually incorrect slide as a bead for Copilot (`-l area:slides -a copilot`) with the exact correction, and tell the user — do NOT edit any file under `2027-02-jfokus-presentation/` unless the user explicitly asks
 
 Slides that are purely narrative (opinions, trade-off discussion, metaphors) are out of scope —
 only check slides that make factual claims about the code.

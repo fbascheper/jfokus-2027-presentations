@@ -11,7 +11,24 @@ shared contract between Copilot and Claude Code. Change both when a shared rule 
 - Track work in beads and always act as yourself: `bd ready --assignee copilot`,
   `bd update <id> --claim --actor copilot`, `bd close <id> --reason "…" --actor copilot`,
   `bd create "…" -l area:code -a claude --actor copilot`.
+- A slide that waits for a code change depends on its bead: `bd dep add <slide-bead> <code-bead> --actor copilot`.
+- Never use `.beads/issues.jsonl` or edit files under `.beads/`.
 - Work on `develop`, never commit to `main`; Conventional Commits with scope `slides`.
+- **Missing example or demo output?** Put `[EXAMPLE: <bead-id> — short description]` on the slide, with a matching
+  `area:code` bead for `claude`. Never invent code, schema fields or output.
+- Claude files `area:slides` beads for you when code changes make a slide wrong: apply the correction or discuss it with the user.
+- Create files with the edit tools, not with shell heredocs: those get stuck in the IDE terminal.
+
+## Agents and skills
+
+Custom agents (`.github/agents/`, choose one in the agent dropdown of Copilot Chat):
+- `presentation-architect` — story, acts, slide order, time budget
+- `demo-narrator` — live demo segments and their fallbacks
+- `spring-graphql-expert` — technical accuracy review of slides
+- `audience-member` — reviews the outline or slides as an attendee (review only)
+
+Skills (`.github/skills/`, loaded on demand in Agent mode): `slide-writing`, `code-to-slide`, `demo-storytelling`,
+`diagram-as-code`, `architecture-framing`, `rest-vs-graphql`, plus `beads` (`.agents/skills/`).
 
 ## The talk
 
@@ -73,20 +90,7 @@ Where:
   - NN = two-digit slide number **within that act** (01, 02, 03, …)
   - short-descriptive-name: lowercase, hyphen-separated, 2–4 words, describes the slide's intent
 
-Act folder examples:
-- act-01-tension/
-- act-02-first-demo/
-- act-03-mechanics/
-- act-04-trade-offs/
-- act-05-demo-payoff/
-- act-06-close/
-
-Slide file examples:
-- `2027-02-jfokus-presentation/slides/act-01-tension/01-title.md`
-- `2027-02-jfokus-presentation/slides/act-01-tension/03-rest-pain-points.md`
-- `2027-02-jfokus-presentation/slides/act-02-first-demo/01-the-party.md`
-- `2027-02-jfokus-presentation/slides/act-03-mechanics/02-query-mapping.md`
-- `2027-02-jfokus-presentation/slides/act-05-demo-payoff/03-the-mistake.md`
+Existing acts are listed in `slides/00-outline.md`, e.g. `act-03-mechanics/03-query-mapping.md`.
 
 Rules:
 - Numbering resets to 01 at the start of each act
@@ -94,7 +98,7 @@ Rules:
 - Do NOT skip numbers within an act
 - Do NOT rename files unless explicitly instructed
 - File name and slide title MUST be aligned semantically
-- `2027-02-jfokus-presentation/slides/00-outline.md` stays at the root — it is the single source of truth
+- `2027-02-jfokus-presentation/slides/00-outline.md` stays at the root — it is the single source of truth: update it before adding, moving or renaming a slide
 
 ## Speaker Notes (Mandatory format)
 
@@ -139,24 +143,6 @@ BRIDGE — one sentence: punchline, contrast, or link to the next slide -->
 
 If in doubt: **shorter is better**
 
-## Diagram Policy
-
-For architecture, flow, or interaction explanations:
-- Prefer diagrams over text
-- Diagrams MUST be generated as Mermaid code
-- Diagrams are stored under `2027-02-jfokus-presentation/diagrams/`
-- Slides reference diagrams, they do not embed Mermaid code
-
-## Diagram Policy (Mandatory)
-
-When a slide needs a visual (architecture, UML, flow, sequence):
-1) Create or update a diagram file under `2027-02-jfokus-presentation/diagrams/` (Mermaid .mmd preferred)
-2) Reference that file in the slide-image template as:
-   [DIAGRAM: diagrams/<area>/<name>.mmd]
-3) Do NOT embed Mermaid/PlantUML directly in the slide
-4) Keep the slide visual label stable; diagram edits happen in the diagram file
-
-
 ## Authoritative Source Rule — Spring GraphQL (Mandatory)
 For Spring GraphQL concepts, APIs, annotations, and examples:
 - You MUST treat the official Spring GraphQL reference documentation as the
@@ -176,7 +162,8 @@ For Spring GraphQL concepts, APIs, annotations, and examples:
 
 - Prefer correctness over completeness.
 
-## Diagram-to-Image Rendering Contract (Mandatory)
+## Diagram Policy and Rendering Contract (Mandatory)
+Prefer a diagram over text for architecture, flows and interactions.
 When creating or updating a slide using the image template:
 
 1) The slide MUST contain BOTH markers:
@@ -185,8 +172,7 @@ When creating or updating a slide using the image template:
 
 2) The DIAGRAM file is the source of truth.
   - If it does not exist, create it under `2027-02-jfokus-presentation/diagrams/`
-  - Prefer Mermaid (.mmd) for flows/sequences
-  - Prefer PlantUML (.puml) for UML/class diagrams
+  - Use Mermaid (.mmd); PlantUML (.puml) only when Mermaid cannot express the diagram
 
 3) The IMAGE path MUST correspond 1:1 to the DIAGRAM path:
    diagrams/x/y.mmd  -> diagram-assets/x/y.svg

@@ -16,7 +16,8 @@ description: Writes or rewrites a single slide with structured speaker notes. Us
 - No full sentences unless necessary
 - No punctuation at end of bullets
 - Use parallel structure
-- Place file in `slides/act-NN-descriptive-words/NN-short-name.md` (numbering resets per act)
+- Place file in `slides/act-NN-descriptive-words/NN-short-name.md` (numbering resets per act),
+  listed in `slides/00-outline.md`; template from `.github/slide-templates/`
 
 ## Speaker notes format
 ```

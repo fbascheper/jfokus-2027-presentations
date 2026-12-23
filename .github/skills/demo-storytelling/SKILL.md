@@ -1,16 +1,20 @@
 ---
 name: demo-storytelling
-description: Structures a demo segment as a short story. Use when planning slides around a live demo.
+description: Structures a live demo segment as situation, action and result, with a fallback. Use when planning or writing the slides around a live demo.
 ---
 
-# Skill: Demo Storytelling
+# Demo Storytelling
 
 ## Structure
-1. Situation (problem)
-2. Action (query/mutation/subscription)
-3. Result (what improved)
+1. **Situation** — what happens on the dance floor (energy drops, a request comes in)
+2. **Action** — the query, mutation or subscription that reacts to it
+3. **Result** — what every connected client now shows
+
+## Rules
+- Announce what the audience should watch for before triggering it
+- A slide before the demo sets the question; a slide after it states the answer
+- Every live step has a fallback (screenshot or recording) for when the network or ngrok fails
 
 ## Avoid
-- Live refactoring
-- Long typing sequences
-- Explaining while debugging
+- Live refactoring or long typing sequences
+- Explaining while debugging, except in the planned "where does the beat get lost" segment

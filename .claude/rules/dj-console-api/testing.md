@@ -15,7 +15,7 @@ This project strictly follows **Test-Driven Development (TDD)**.
 ## Tooling
 - Controller tests use `@GraphQlTest` with `GraphQlTester`
 - Service layer dependencies are mocked using `@MockitoBean`
-- GraphQL test queries are stored under `src/test/resources/graphql`
+- GraphQL test queries are stored under `src/test/resources/graphql-test`
 - Test fixtures (pre-built domain objects) are in `src/test/java/com/github/fbascheper/dj/test/support/`
 - Use AssertJ with static imports
 - Use EqualsVerifier for equals/hashCode tests

@@ -39,8 +39,12 @@ Work is tracked in **beads** (`bd`, prefix `jfokus-202702-`); see the managed bl
 
 - **Labels**: `area:code`, `area:slides`, `area:tooling`.
 - **Assignee = owner**: `claude` or `copilot`. Claude has `BEADS_ACTOR=claude`; Copilot passes `--actor copilot`.
-- A slide needs a code change → bead `-l area:code -a claude`. Code changed a fact on a slide →
-  bead `-l area:slides -a copilot` with the exact correction.
+- **Start of a session**: `bd ready --assignee <you>`, then claim before working.
+- **Hand-offs**:
+  - A slide needs a code change → bead `-l area:code -a claude`, added as a dependency of the slide bead
+    (`bd dep add <slide-bead> <code-bead>`).
+  - Code changed a fact on a slide → bead `-l area:slides -a copilot` with the exact correction.
+- Close a bead with a reason that says what changed and where.
 
 ## Modules
 

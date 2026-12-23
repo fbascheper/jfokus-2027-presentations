@@ -9,16 +9,18 @@ These rules apply exclusively to backend code under `2027-02-jfokus-demo/dj-cons
 ## Layers
 - `domain/` — pure domain model, no Spring or persistence dependencies
   - `domain/session/` — `MixSession` aggregate root, `SessionTrack`, `DiscJockey`, `EnergyLevel`, `DanceEvent`, `MixSessionRepository` (port)
-  - `domain/library/` — `MusicLibrary`, `Artist`, `Song`, `Track`, `CuePoint`, `MusicLibraryLookup` (port)
+  - `domain/library/` — `MusicLibrary`, `Artist`, `Song`, `Track`, `CuePoint`
+  - `domain/MusicLibraryLookup` — port, directly in the `domain` package
   - `domain/event/` — sealed `CrowdEvent` hierarchy: `CrowdCheered`, `CrowdEnergyDropped`, `DancefloorEmptied`, `DancefloorFilledUp`, `RequestFromAudienceReceived`
   - `domain/util/` — `ValidatingBuilder` and stateless helpers (exempt from the records rule)
-- `service/` — application services, orchestration, transactions (`MixSessionService`, `CrowdVoteService`)
+- `service/` — application services, orchestration, transactions (`MixSessionService`, `CrowdVoteService`), output ports (`MixSessionUpdatePort`, `CrowdVoteTallyPort`) and the vote records `VoteTally` and `VoteChoice`
 - `infrastructure/` — JPA repositories, database access (`MixSessionRepositoryImpl`, `MusicLibraryLookupImpl`)
 - `controller/` — Spring GraphQL controllers and resolvers (`DiscJockeyConsoleGraphQLController`, `GraphQLExceptionResolver`)
-- `graphql/` — subscription publishers (`MixSessionUpdatePublisher`, `CrowdVoteTallyPublisher`) and GraphQL DTOs (`graphql/dto/`: `VoteTally`, `VoteChoice`); part of the controller layer
+- `graphql/` — subscription publishers (`MixSessionUpdatePublisher`, `CrowdVoteTallyPublisher`) that implement the output ports from `service/`; part of the controller layer
+- `rest/` — one legacy-style endpoint, `GET /api/sessions/current` (`CurrentMixSessionRestController`), kept only to contrast REST with GraphQL on slides; do not add more
 - `config/` — `@ConfigurationProperties` classes (e.g. `CrowdVoteProperties`)
 - `exception/` — exception hierarchy (`DJConsoleException`, `MixSessionException`, `ModelValidationException`, `ErrorCode`, and domain-specific subclasses)
-- `bootstrap/` — seed data loaders (`MusicLibrarySmartLoader` phase 10, `MixSessionSmartLoader` phase 20, `DiscJockeySmartLoader`), `DiscJockeyRegistry`, and `CustomJacksonJsonFormatMapper`; phase ordering matters — session loader depends on library being loaded first
+- `bootstrap/` — seed data loaders (`MusicLibrarySmartLoader` phase 10, `DiscJockeySmartLoader` phase 15, `MixSessionSmartLoader` phase 20), `DiscJockeyRegistry`, and `CustomJacksonJsonFormatMapper`; phase ordering matters — session loader depends on library being loaded first
 
 ## Aggregates
 - `MixSession` is the aggregate root
@@ -33,12 +35,14 @@ These rules apply exclusively to backend code under `2027-02-jfokus-demo/dj-cons
 - **Jackson 3** (`tools.jackson.*`) is used — not Jackson 2 (`com.fasterxml.jackson`). `CustomJacksonJsonFormatMapper` bridges Jackson 3 + Hibernate 7 for JSONB. Do not mix Jackson 2 and 3 APIs.
 - JSONB deserialization is lenient (`FAIL_ON_UNKNOWN_PROPERTIES` disabled) to handle legacy rows gracefully when new fields are added
 - Domain objects are Java records using Lombok `@Builder` with `ValidatingBuilder` that auto-generates IDs when not provided
-- `MixSession.applyEvent()` delegates to `DiscJockey.decideNextTrack()`, which uses a Java 25 pattern-matching switch on sealed `CrowdEvent` types:
+- `MixSession.applyEvent()` calls its private `decideNextTrack()`, which picks a track from `DiscJockey` using a Java 25 pattern-matching switch on sealed `CrowdEvent` types:
   - `CrowdCheered` / `DancefloorFilledUp` → next track at average energy
   - `CrowdEnergyDropped` → next track at next-higher energy
   - `DancefloorEmptied` → next track at highest energy
   - `RequestFromAudienceReceived` → lookup by title, fallback to average energy
-- `MixSession.status` is derived: `WARM_UP` (< 5 tracks), `PEAK` (average energy HIGH), `COOL_DOWN` (fallback)
+- `applyRecovery` has no event of its own: it applies `CrowdCheered`
+- `MixSession.status` is derived from the last crowd event: `CrowdCheered` → `PEAK`, `DancefloorFilledUp` → `WARM_UP`,
+  all others → `COOL_DOWN`. Without events: `WARM_UP` (< 5 tracks), `PEAK` (average energy HIGH), else `COOL_DOWN`
 - `currentMixSession` uses a "last in list" policy — see `MixSessionRepositoryImpl.findCurrent()` (has a FIXME)
 - **Vote tally is in-memory only** (`ConcurrentHashMap<UUID, AtomicIntegerArray>`, 3 slots) — tallies are lost on restart and are never persisted
 - Subscription publishers use `Sinks.many().multicast().onBackpressureBuffer()` (hot multicast); the controller prepends a `Mono.fromCallable` snapshot so subscribers always receive the current state first

@@ -22,7 +22,7 @@ Ignore:
 
 ### GraphQL API Design
 - Proper use of `@QueryMapping`, `@MutationMapping`, `@SchemaMapping`, and `@SubscriptionMapping`
-- No REST controllers introduced
+- No new REST controllers (`rest/CurrentMixSessionRestController` is the only one, kept for the REST comparison)
 - Nested resolvers preferred over DTO flattening
 - Schema aligns with the domain model
 - All method parameters bound with `@Argument`
@@ -43,11 +43,11 @@ Ignore:
 - Controllers contain no domain logic
 - Domain objects have no Spring dependencies
 - JSONB persistence assumptions remain intact
-- `graphql/` publishers and DTOs stay within the controller layer, not injected into `domain/` or `service/`
+- `service/` publishes through its output ports (`MixSessionUpdatePort`, `CrowdVoteTallyPort`); it never depends on the `graphql/` publishers
 
-### GraphQL DTOs
-- `VoteTally` and `VoteChoice` in `graphql/dto/` are the only permitted GraphQL-layer data carriers
-- Domain records must not be used as GraphQL response types where a DTO is defined
+### Response types
+- `VoteTally` and `VoteChoice` (in `service/`) are the only response types outside the domain
+- `MixSession` and its nested domain records are returned directly; do not add DTOs that duplicate them
 
 ## Output Format
 Provide a structured review:
