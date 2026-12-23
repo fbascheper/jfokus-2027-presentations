@@ -8,7 +8,7 @@
 ## Act 0 — Opening (no interstitial)
 
 act-00-opening/01-title.md      | Drop the beat              | slide-title.md  | PE+FS
-act-00-opening/02-about-us.md   | About Us                   | slide-image.md  | PE+FS
+act-00-opening/02-about-us.md   | Multiplayer mode (About us) | slide-image.md  | PE+FS
 
 ---
 
@@ -80,8 +80,8 @@ act-06-wrapup/05-right-tool.md                  | Use the Right Tool          | 
 ## Act 90 — Thank You (no interstitial)
 
 act-90-thank-you/01-questions.md            | Questions?           | slide-image.md
-act-90-thank-you/02-thank-you-word-cloud.md | Thank You Word Cloud | slide-image.md
-act-90-thank-you/03-thank-you.md            | Thank You            | slide-image.md
+act-90-thank-you/02-game-over.md            | Game over            | slide-image.md
+act-90-thank-you/03-credits.md              | Credits              | slide-image.md
 
 ---
 

@@ -1,24 +1,9 @@
-<!-- .slide: data-background-image="theme/background-images/02-about-us-background.jpg" data-background-size="cover" data-background-opacity="0.25" class="about-us-slide" -->
+<!-- .slide: data-background-image="theme/background-images/pixel-dancefloor.png" data-background-size="cover" data-background-color="#0c0820" class="pixel-slide players" -->
 
-# About us
-
-<div class="speakers-row">
-
-  <div class="speaker">
-    <img src="diagram-images/Peter-Eijgermans.png" alt="Peter Eijgermans" class="speaker-photo">
-    <div class="speaker-name">Peter Eijgermans</div>
-    <div class="speaker-role">CodeSmith / FrontEnd Architect</div>
-    <div class="speaker-org">Sopra Steria &amp; Dutch Railways</div>
-  </div>
-
-  <div class="speaker">
-    <img src="diagram-images/Frederieke-Scheper.png" alt="Frederieke Scheper" class="speaker-photo">
-    <div class="speaker-name">Frederieke Scheper</div>
-    <div class="speaker-role">CodeSmith / Java Architect</div>
-    <div class="speaker-org">Sopra Steria &amp; Dutch National Police</div>
-  </div>
-
-</div>
+<h1>MULTIPLAYER MODE</h1>
+<div class="player p1"><div class="tag">PLAYER 1</div><img src="diagram-images/Peter-Eijgermans-jfokus-pixel.jpg" alt="Peter Eijgermans"><div class="name">Peter<br>Eijgermans</div><div class="stat">CodeSmith / FrontEnd Architect<br>Sopra Steria &amp; Dutch Railways</div></div>
+<div class="player p2"><div class="tag">PLAYER 2</div><img src="diagram-images/Frederieke-Scheper-jfokus-pixel.jpg" alt="Frederieke Scheper"><div class="name">Frederieke<br>Scheper</div><div class="stat">CodeSmith / Java Architect<br>Sopra Steria &amp; Dutch National Police</div></div>
+<div class="join"><b>PLAYER 3:</b> you. Keep your phone ready<span class="jf-prompt">_</span></div>
 
 ## Speaker notes
 <!-- Briefly introduce yourself and your co-speaker — one sentence each.

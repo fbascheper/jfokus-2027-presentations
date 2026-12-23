@@ -1,17 +1,13 @@
-<!-- .slide: data-background-image="theme/background-images/01-title-background.jpg" data-background-size="cover" data-background-opacity="0.35" class="title-slide" -->
+<!-- .slide: data-background-image="theme/background-images/pixel-club.png" data-background-size="cover" data-background-color="#0c0820" class="pixel-slide" -->
 
-# Drop the beat
-
-<div class="title-slide-subtitle">Real-time GraphQL with Spring, WebSockets and microfrontends</div>
-
-<div class="title-slide-speakers">
-  Frederieke Scheper &nbsp;·&nbsp; Peter Eijgermans
-</div>
-
-<div class="title-slide-context">JFokus · Stockholm · 9 February 2027</div>
+<div class="jf-event">JFOKUS 2027</div>
+<div class="jf-window"><div class="jf-bar"><i></i><i></i><i></i></div>
+<h1>Drop the beat<span class="jf-prompt">_</span><small>Real-time GraphQL with Spring, WebSockets and microfrontends</small></h1></div>
 
 ## Speaker notes
-<!-- Welcome the audience and introduce yourself and your co-speaker.
+<!-- On screen while people walk in; start the talk from here.
+
+Welcome the audience and introduce yourself and your co-speaker.
 
 - Tone
   - Practical talk — not a GraphQL sales pitch

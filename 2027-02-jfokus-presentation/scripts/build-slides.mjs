@@ -44,8 +44,8 @@ const NO_PRESENTER_TAG = new Set([
   'act-00-opening/01-title.md',
   'act-00-opening/02-about-us.md',
   'act-90-thank-you/01-questions.md',
-  'act-90-thank-you/02-thank-you-word-cloud.md',
-  'act-90-thank-you/03-thank-you.md',
+  'act-90-thank-you/02-game-over.md',
+  'act-90-thank-you/03-credits.md',
 ]);
 
 // Background for act interstitial slides. Set to null for a plain background,

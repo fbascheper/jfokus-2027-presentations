@@ -11,8 +11,6 @@ If the answer is **no** — that's the problem GraphQL was built to solve.
 
 📖 &nbsp;`docs.spring.io/spring-graphql/reference`
 
-💻 &nbsp;`github.com/fbascheper/spring-io-2026-from-rest-to-graphql`
-
 </div>
 
 ## Speaker notes
@@ -24,9 +22,9 @@ If the answer is **no** — that's the problem GraphQL was built to solve.
   - "If your consumers can live with what you give them today — keep REST. Full stop."
   - "If they can't — that's the problem GraphQL was built to solve."
 
-- Click 1 — resources appear
+- Click 1 — the reference docs appear
   - Spring GraphQL reference: authoritative, kept current with the framework
-  - Repo: runnable demo, all the code from today, tests included
+  - The demo repository is on the Credits slide at the end
   - "One experiment: add a single `@QueryMapping` to an existing project — just to feel the wiring"
 
 - Callback to the opening

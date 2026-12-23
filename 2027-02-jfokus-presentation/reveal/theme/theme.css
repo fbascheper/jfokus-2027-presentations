@@ -257,11 +257,6 @@
 }
 
 /* ── About us slide ──────────────────────────────────────────────────────── */
-.reveal .about-us-slide h1 {
-  font-size:     1.2em;
-  margin-bottom: 0.6em;
-}
-
 .speakers-row {
   display:         flex;
   justify-content: center;
@@ -831,3 +826,37 @@
 .reveal .corner-stage .corner-points li {
   margin: 0.4em 0;
 }
+
+/* ── JFokus pixel look (opening and closing) ─────────────────────────────────────
+   Scoped to .slides: reveal copies the slide class to its background element,
+   and the fixed height would crop the background image there. ── */
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('./fonts/press-start-2p/PressStart2P-Regular.ttf') format('truetype');
+}
+.reveal .slides .pixel-slide { --jf:#ffee00; --jf-cyan:#5fd6e6; font-family:'Press Start 2P',monospace; text-align:left; height:700px; }
+.reveal .pixel-slide .jf-event { font-family:inherit; font-weight:400; margin:0; padding:0; border:0; position:absolute; top:26px; left:0; right:0; text-align:center; font-size:50px; letter-spacing:.22em; text-indent:.22em; color:var(--jf); line-height:1; text-shadow:4px 4px 0 #0b0b22; }
+.reveal .pixel-slide .jf-window { position:absolute; left:0; right:0; bottom:14px; border:3px solid var(--jf); border-radius:18px; background:#121212; }
+.reveal .pixel-slide .jf-bar { border-bottom:3px solid var(--jf); padding:11px 22px; display:flex; gap:12px; }
+.reveal .pixel-slide .jf-bar i { width:14px; height:14px; background:var(--jf); }
+.reveal .pixel-slide .jf-window h1, .reveal .pixel-slide .jf-text { font:28px/1.6 'Press Start 2P',monospace; color:var(--jf); border:0; margin:0; padding:24px 26px 26px; letter-spacing:0; text-align:left; }
+.reveal .pixel-slide .jf-window small { display:block; font-size:19px; line-height:1.7; color:#fff; margin-top:12px; vertical-align:baseline; }
+.reveal .pixel-slide .jf-prompt { color:var(--jf-cyan); }
+.reveal .pixel-slide.players h1 { position:absolute; top:34px; left:0; right:0; margin:0; padding:20px 0 16px; border:0; background:var(--jf); color:#121212; text-align:center; font:34px/1 'Press Start 2P',monospace; }
+.reveal .pixel-slide.players .player { position:absolute; top:150px; width:462px; height:440px; box-sizing:border-box; border:3px solid var(--jf); border-radius:18px; background:#121212; padding:20px 22px; }
+.reveal .pixel-slide.players .p1 { left:0; } .reveal .pixel-slide.players .p2 { right:0; }
+.reveal .pixel-slide.players .tag { font-size:17px; color:var(--jf-cyan); line-height:1; }
+.reveal .pixel-slide.players .player img { display:block; width:200px; height:200px; margin:16px auto 18px; image-rendering:pixelated; max-width:none; max-height:none; }
+.reveal .pixel-slide.players .name { font-size:21px; line-height:1.4; color:var(--jf); }
+.reveal .pixel-slide.players .name span { font-size:21px; }
+.reveal .pixel-slide.players .stat { font-size:13px; line-height:1.75; color:#fff; margin-top:9px; }
+.reveal .pixel-slide.players .join { position:absolute; bottom:24px; left:0; right:0; text-align:center; font-size:19px; line-height:1.6; color:#fff; }
+.reveal .pixel-slide.players .join b { color:var(--jf); font-weight:400; }
+.reveal .pixel-slide.players .credit { position:absolute; top:128px; width:304px; height:492px; box-sizing:border-box; border:3px solid var(--jf); border-radius:18px; background:#121212; padding:20px; text-align:center; }
+.reveal .pixel-slide.players .c1 { left:0; } .reveal .pixel-slide.players .c2 { left:328px; } .reveal .pixel-slide.players .c3 { right:0; }
+.reveal .pixel-slide.players .credit img { max-width:none; max-height:none; margin:0; }
+.reveal .pixel-slide.players .credit .photo { display:block; width:140px; height:140px; object-fit:cover; margin:16px auto 14px; background:#3a3f8f; }
+.reveal .pixel-slide.players .credit .qrs { position:absolute; left:0; right:0; bottom:16px; display:flex; justify-content:center; gap:12px; }
+.reveal .pixel-slide.players .credit figure { margin:0; } .reveal .pixel-slide.players .credit figure img { display:block; box-sizing:border-box; width:126px; height:126px; padding:7px; background:#fff; }
+.reveal .pixel-slide.players .credit figcaption { font-size:11px; line-height:1; color:#fff; margin-top:9px; }
+.reveal .pixel-slide.players .credit .repo-qr { display:block; width:244px; height:244px; margin:62px auto 28px; }
