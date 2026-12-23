@@ -11,6 +11,6 @@
 
 - Point at the QR codes
   - LinkedIn and Bluesky if people want to connect
-  - GitHub for the demo and the slides (placeholder until the repository is public: replace diagram-images/QR-GitHub.png)
+  - GitHub for the demo and the slides
 
 BRIDGE — end of presentation; stay on this slide during applause and while people leave. -->
